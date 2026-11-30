@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#202b39"><title>달밤포차 · 온라인 포장마차</title><link rel="icon" href="./assets/mark.svg"><link rel="stylesheet" href="./style.css"></head>
+<body><canvas id="world" aria-label="달밤포차 3D 게임 화면"></canvas><div id="tags"></div><div id="shade"></div>
+<header><div class="wordmark"><img src="./assets/mark.svg" alt=""><strong>달밤포차</strong><i></i><span>온라인 포장마차</span></div><div class="tools"><button id="cancelReconnect" hidden aria-label="연결 복구를 멈추고 로비로">로비로</button><button id="sound" title="소리 켜기" aria-label="소리 켜기"></button><button id="help" title="조작과 설정" aria-label="조작과 설정"></button></div></header>
+<main id="lobby"><div class="open"><i></i> 오늘도 영업 중</div><h1>달밤포차<span class="seal" aria-hidden="true">月<br>夜</span></h1>
+<div class="lobby-form"><div class="tabs" role="group" aria-label="입장 방식"><button id="createTab" class="active">방 만들기</button><button id="browseTab">공개방 목록</button><button id="joinTab">코드로 참여</button></div>
+<label for="nickname">닉네임</label><div class="inputwrap"><input id="nickname" maxlength="12" placeholder="밤손님" autocomplete="nickname"><span>최대 12자</span></div>
+<div id="codeRow" hidden><p id="exitReason" hidden>경찰의 실탄에 맞아 퇴장했어요. 같은 방에 바로 다시 들어갈 수 있어요.</p><label for="roomCode">방 코드</label><input id="roomCode" maxlength="5" autocomplete="off" placeholder="초대받은 5자리 코드"></div>
+<fieldset><legend>오늘의 캐릭터</legend><div id="looks"></div></fieldset>
+<fieldset id="visibility"><legend>방 공개 설정</legend><label><input type="radio" name="visibility" value="private" checked>비밀방</label><label><input type="radio" name="visibility" value="public">공개방</label></fieldset>
+<section id="directory" aria-label="공개방 목록" hidden><div class="directory-heading"><b>영업 중인 공개방</b><button id="refreshRooms">새로고침</button></div><div id="roomRows"></div><p id="roomStatus" role="status"></p></section>
+<button id="enter" class="primary" disabled><span>포차 여는 중…</span><b aria-hidden="true">→</b></button>
+<div class="capacity"><span class="dot"></span>한 방 최대 16명 <i>·</i> 4인 테이블 4개</div></div></main>
+<div id="location"><span class="pin"></span> 달밤골목 <i></i> 1호점</div>
+<div id="game" hidden><div id="profile" class="hud"><span id="miniLook"></span><div><b id="myName"></b><small id="roomLabel"></small></div><button id="invite" title="초대 링크 복사" aria-label="초대 링크 복사"></button></div>
+<div id="wanted" class="hud"><small>사장님 분노도</small><div id="stars"></div><small id="pursuit" hidden></small></div>
+<div id="chat"><div id="log" aria-live="polite"></div><form id="say"><input id="message" maxlength="140" placeholder="Enter  대화하기" aria-label="대화 입력"><button aria-label="전송">↵</button></form></div>
+<div id="meter" class="hud"><div><span>내 취기</span><strong id="stage">멀쩡</strong><b id="percent">0%</b></div><div class="track"><i></i></div></div>
+<div id="actions"><div id="tableTools" hidden><button id="menuBtn">메뉴판</button><button id="useBottle"></button><button id="cheers">건배</button><button id="give" hidden>따라주기</button></div>
+<button id="drink" hidden>잔 마시기</button><button id="attack" hidden title="가까운 사장님 밀치기"><kbd>F</kbd> 공격</button><button id="context"><kbd>E</kbd><span></span></button><button id="emoji" aria-label="이모티콘">☺</button><div id="emotes" hidden></div></div>
+<div id="pad" aria-label="터치 이동"><button data-key="KeyW" aria-label="앞">▲</button><div><button data-key="KeyA" aria-label="왼쪽">◀</button><button data-key="KeyS" aria-label="뒤">▼</button><button data-key="KeyD" aria-label="오른쪽">▶</button></div></div></div>
+<div id="notice" role="status"></div><dialog id="modal"><div class="modalTop"><span id="modalKicker"></span><button class="close" aria-label="닫기">×</button></div><h2 id="modalTitle"></h2><div id="modalBody"></div></dialog>
+<script type="module" src="./game.js"></script></body></html>
