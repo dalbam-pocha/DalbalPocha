@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "engines": {"node": ">=22"},
-  "scripts": {"start":"node server/pocha.cjs","build":"node tools/build.mjs","test":"node --test tests/game.test.mjs tests/network.test.mjs tests/pose.test.mjs","studio":"node tools/studio.mjs","test:browser":"node tests/browser.mjs"},
+  "scripts": {"start":"node server/pocha.cjs","build":"node tools/build.mjs","build:vercel":"node tools/vercel-build.mjs","test":"node --test tests/game.test.mjs tests/network.test.mjs tests/pose.test.mjs","studio":"node tools/studio.mjs","test:browser":"node tests/browser.mjs"},
   "dependencies":{"three":"0.180.0","ws":"8.18.3"},
   "devDependencies":{"esbuild":"0.25.12","playwright-core":"1.56.1"}
 }

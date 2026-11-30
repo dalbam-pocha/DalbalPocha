@@ -87,5 +87,17 @@ npm run test:browser
 
 브라우저 테스트는 임시 포트에 독립된 서버를 띄우고 Chromium 계열 브라우저 두 개를 실행합니다. Chrome/Edge의 기본 설치 경로를 확인하며 `CHROME`으로 실행 파일을 직접 지정할 수 있습니다. `SHOW_BROWSER=1`은 화면 표시, `POCHA_VIDEO=1`은 녹화를 활성화합니다. 녹화에는 Playwright용 FFmpeg가 필요합니다. 테스트가 끝나면 임시 서버와 브라우저가 종료됩니다.
 
+## Vercel 배포
+
+`main` 브랜치에 push하면 Vercel이 자동으로 프로덕션 배포를 만듭니다. 다른 브랜치와 PR은 미리보기 배포로 올라갑니다.
+
+| 파일 | 역할 |
+| --- | --- |
+| `vercel.json` | 빌드 명령, 출력 폴더(`public/`), 서울 리전(`icn1`), `/play`·`/api/rooms` → `api/game` 연결 |
+| `tools/vercel-build.mjs` | `npm run build` 후 `client/`와 라이선스 파일을 `public/`에 모읍니다 |
+| `api/game.mjs` → `server/hosted-pocha.mjs` | 정적 파일을 뺀 WebSocket·방 목록 서버. 소켓 처리를 바꿀 때는 `server/index.mjs`와 함께 수정하세요 |
+
+배포 결과를 미리 확인하려면 `npm run build:vercel`을 실행하고 `public/`을 살펴보세요.
+
 [구현 구조와 밸런스](docs/architecture.md) · [에셋 편집·재생성 및 라이선스](docs/assets.md) · [검증 환경, 측정값, 제한사항](docs/verification.md) · [플레이 영상](captures/gameplay.webm)
 
